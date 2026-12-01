@@ -10,7 +10,6 @@ PROJECT("ChartLegendViewPlugin")
 # -----------------------------------------------------------------------------
 # CMake Options
 # -----------------------------------------------------------------------------
-set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)
 
@@ -24,6 +23,7 @@ endif(MSVC)
 # -----------------------------------------------------------------------------
 # Dependencies
 # -----------------------------------------------------------------------------
+# The imported ManiVault Core target has a link dependency on WebEngineWidgets.
 find_package(Qt6 COMPONENTS Widgets WebEngineWidgets REQUIRED)
 
 find_package(ManiVault COMPONENTS Core PointData ClusterData CONFIG QUIET)
@@ -35,23 +35,18 @@ find_package(ManiVault COMPONENTS Core PointData ClusterData CONFIG QUIET)
 set(PLUGIN_SOURCES
     src/ChartLegendViewPlugin.h
     src/ChartLegendViewPlugin.cpp
-	src/SettingsAction.h
+    src/SettingsAction.h
     src/SettingsAction.cpp
     src/ChartLegendViewPlugin.json
 )
 
-set(PLUGIN_MOC_HEADERS
-    src/ChartLegendViewPlugin.h
-)
-
 source_group(Plugin FILES ${PLUGIN_SOURCES})
-
 
 # -----------------------------------------------------------------------------
 # CMake Target
 # -----------------------------------------------------------------------------
 # Create dynamic library for the plugin
-add_library(${PROJECT_NAME} SHARED ${PLUGIN_SOURCES} )
+add_library(${PROJECT_NAME} SHARED ${PLUGIN_SOURCES})
 
 if(NOT TARGET QtTooltipKit::Tooltips)
     if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/../qt-tooltip-kit/CMakeLists.txt")
@@ -83,7 +78,6 @@ set_target_properties(${PROJECT_NAME}
     PROPERTIES
     FOLDER ViewPlugins
 )
-
 
 # Enable unity build
 if(MV_UNITY_BUILD)

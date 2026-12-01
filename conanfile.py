@@ -1,12 +1,9 @@
 from conans import ConanFile
-from conan.tools.cmake import CMakeDeps, CMake, CMakeToolchain
+from conan.tools.cmake import CMake, CMakeToolchain
 from conans.tools import save, load
-import os
 import pathlib
 import subprocess
 from rules_support import PluginBranchInfo
-from conans import tools
-import shutil
 
 class ChartLegendViewPluginConan(ConanFile):
     """Class to package ChartLegendViewPlugin plugin using conan
@@ -18,11 +15,11 @@ class ChartLegendViewPluginConan(ConanFile):
     """
 
     name = "ChartLegendViewPlugin"
-    description = ("A plugin for data heat-maps in ManiVault.")
+    description = "A ManiVault view plugin for numeric and categorical data legends."
     topics = ("hdps", "ManiVault", "plugin", "ChartLegendViewPlugin", "data visualization")
     url = "https://github.com/ManiVaultStudio/ChartLegendViewPlugin"
     author = "B. van Lew b.van_lew@lumc.nl"  # conan recipe author
-    license = "MIT"
+    license = "LGPL-3.0-only"
 
     short_paths = True
     generators = "CMakeDeps"

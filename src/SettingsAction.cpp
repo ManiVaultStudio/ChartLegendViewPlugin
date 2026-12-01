@@ -1,31 +1,16 @@
-#include "QtTooltipKit.h"
 #include "SettingsAction.h"
-
-#include <iostream>
-#include <set>
 #include "ChartLegendViewPlugin.h"
-#include<string>  
-#include <QFileDialog>
-#include <QPageLayout>
-#include <QWebEngineView>
-#include <string>
-#include <typeinfo>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
-#include <QStringList>
-#include <QSet>
-#include <QJsonValue>
-using namespace mv;
+#include "QtTooltipKit.h"
+
+#include <QColor>
+
 using namespace mv::gui;
 
-SettingsAction::SettingsAction(ChartLegendViewPlugin& ChartLegendViewPlugin, mv::CoreInterface* core) :
-    WidgetAction(&ChartLegendViewPlugin, "ChartLegendViewPlugin Chart"),
-    _viewerPlugin(ChartLegendViewPlugin),
-    _core(core),
+SettingsAction::SettingsAction(ChartLegendViewPlugin& chartLegendViewPlugin) :
+    WidgetAction(&chartLegendViewPlugin, "ChartLegendViewPlugin Chart"),
     _colorSettingsHolder(*this)
-
 {
+    // Keep these names stable so saved ManiVault projects retain their settings.
     setSerializationName("Legend:Settings");
     _colorSettingsHolder.getColorDatasetAction().setSerializationName("Legend:ColorDataset");
     _colorSettingsHolder.getDimensionSelectionAction().setSerializationName("Legend:DimensionSelection");
@@ -39,7 +24,7 @@ SettingsAction::SettingsAction(ChartLegendViewPlugin& ChartLegendViewPlugin, mv:
     _colorSettingsHolder.getColorMapAction().initialize("Viridis");
     _colorSettingsHolder.getChartTitleAction().setSerializationName("Legend:ChartTitle");
 
-
+    // Configure labels and tooltips shown in the settings panel.
     _colorSettingsHolder.getColorDatasetAction().setIconByName("palette");
     qttooltipkit::set(_colorSettingsHolder.getColorDatasetAction(), tr("Color dataset"), tr("Choose the clusters or numeric values shown in the legend. In a linked view this follows the scatterplot."));
     qttooltipkit::set(_colorSettingsHolder.getDimensionSelectionAction(), tr("Numeric dimension"), tr("Choose which numeric field the legend displays."));
@@ -56,7 +41,7 @@ SettingsAction::SettingsAction(ChartLegendViewPlugin& ChartLegendViewPlugin, mv:
     qttooltipkit::set(_colorSettingsHolder.getChartTitleAction(), tr("Legend title"), tr("Heading shown above the legend."));
     _colorSettingsHolder.getChartTitleAction().setString("Chart Title");
 
-
+    // Set the default widget type and initial highlight color for each action.
     _colorSettingsHolder.getColorDatasetAction().setDefaultWidgetFlags(OptionAction::ComboBox);
     _colorSettingsHolder.getDimensionSelectionAction().setDefaultWidgetFlags(OptionAction::ComboBox);
     _colorSettingsHolder.getClusterSelectionString().setDefaultWidgetFlags(StringAction::LineEdit);
@@ -69,20 +54,18 @@ SettingsAction::SettingsAction(ChartLegendViewPlugin& ChartLegendViewPlugin, mv:
     _colorSettingsHolder.getSelectionColorAction().setColor(QColor(0, 162, 237, 255));
 
     _colorSettingsHolder.getColorMapAction().setDefaultWidgetFlags(ColorMap1DAction::Default);
-
 }
 
-inline SettingsAction::ColorSettingsHolder::ColorSettingsHolder(SettingsAction& settingsAction) :
+SettingsAction::ColorSettingsHolder::ColorSettingsHolder(SettingsAction& settingsAction) :
     VerticalGroupAction(&settingsAction, "Cluster data options"),
-    _settingsOptions(settingsAction),
     _colorDatasetAction(this, "Cluster dataset"),
-    _clusterSelectionString(this, "Cluster Selection string"),
-    _selectionColorAction(this, "Selection color"),
     _selectionStringList(this, "Selection string list"),
+    _clusterSelectionString(this, "Cluster Selection string"),
     _delimiterString(this, "Delimiter"),
+    _selectionColorAction(this, "Selection color"),
     _dimensionSelectionAction(this, "Select dimension"),
-    _constantColorAction(this, "Point dataset"),
     _colorMapAction(this, "Color map"),
+    _constantColorAction(this, "Point dataset"),
     _dimSelectionString(this, "Dimension Selection string"),
     _chartTitleAction(this, "Chart Title")
 {
@@ -99,7 +82,6 @@ inline SettingsAction::ColorSettingsHolder::ColorSettingsHolder(SettingsAction& 
     addAction(&_dimSelectionString);
     addAction(&_colorMapAction);
 }
-
 
 void SettingsAction::fromVariantMap(const QVariantMap& variantMap)
 {
@@ -120,7 +102,6 @@ void SettingsAction::fromVariantMap(const QVariantMap& variantMap)
     _colorSettingsHolder.getDelimiterString().fromParentVariantMap(variantMap);
     _colorSettingsHolder.getChartTitleAction().fromParentVariantMap(variantMap);
     _colorSettingsHolder.getConstantColorAction().fromParentVariantMap(variantMap);
-
 }
 
 QVariantMap SettingsAction::toVariantMap() const
@@ -136,8 +117,6 @@ QVariantMap SettingsAction::toVariantMap() const
     _colorSettingsHolder.getDelimiterString().insertIntoVariantMap(variantMap);
     _colorSettingsHolder.getChartTitleAction().insertIntoVariantMap(variantMap);
     _colorSettingsHolder.getConstantColorAction().insertIntoVariantMap(variantMap);
-
-
 
     return variantMap;
 }

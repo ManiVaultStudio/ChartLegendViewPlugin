@@ -1,107 +1,76 @@
 #pragma once
 
 #include <ViewPlugin.h>
-#include <QWidget>
 #include <Dataset.h>
-#include <PointData/PointData.h>
-#include <ClusterData/ClusterData.h>
-#include <actions/StringAction.h>
-#include <actions/ToggleAction.h>
-#include <widgets/DropWidget.h>
+#include <actions/VerticalToolbarAction.h>
+
+#include <QColor>
+#include <QFrame>
+#include <QVariantList>
+#include <QVariantMap>
+
 #include "SettingsAction.h"
 
-/** All plugin related classes are in the ManiVault plugin namespace */
-using namespace mv::plugin;
-
-/** Drop widget used in this plugin is located in the ManiVault gui namespace */
-using namespace mv::gui;
-
-/** Dataset reference used in this plugin is located in the ManiVault util namespace */
-using namespace mv::util;
-
-class QLabel;
-
-class ChartLegendViewPlugin : public ViewPlugin
+/** Renders categorical cluster legends and numeric point-data color scales. */
+class ChartLegendViewPlugin : public mv::plugin::ViewPlugin
 {
     Q_OBJECT
 
 public:
+    explicit ChartLegendViewPlugin(const mv::plugin::PluginFactory* factory);
 
-    /**
-     * Constructor
-     * @param factory Pointer to the plugin factory
-     */
-    ChartLegendViewPlugin(const PluginFactory* factory);
-
-    /** Destructor */
     ~ChartLegendViewPlugin() override = default;
-    
-    /** This function is called by the core after the view plugin has been created */
+
+    /** Called by the core after the view plugin has been created. */
     void init() override;
 
-    /** Store a private reference to the data set that should be displayed */
+    /** Select the dataset to display. */
     void loadData(const mv::Datasets& datasets) override;
-    void initLoader();
-    void clearChartFrame();
-    void createNumericalChart(QVariantList chartData);
-    void createCategoricalChart(QVariantList chartData);
-    QColor selectColor(double value, double min, double max);
 
 public: // Serialization
-
-    /**
-     * Load widget action from variant map
-     * @param Variant map representation of the widget action
-     */
+    /** Restore plugin settings from a serialized map. */
     void fromVariantMap(const QVariantMap& variantMap) override;
 
-    /**
-     * Save widget action to variant map
-     * @return Variant map representation of the widget action
-     */
+    /** Serialize plugin settings. */
     QVariantMap toVariantMap() const override;
+
 public slots:
-    /** Converts ManiVault's point data to a json-like data structure that Qt can pass to the JS code */
+    /** Refresh the legend after point data changes. */
     void convertPointDataAndUpdateChart();
+    /** Refresh the legend after cluster data changes. */
     void convertClusterDataAndUpdateChart();
+    /** Rebuild the legend for the currently selected dataset. */
     void updateChart();
+
 private:
-    /** Published selections received from the JS side to ManiVault's core */
-    void publishClusterSelection(const std::vector<unsigned int>& selectedIDs);
+    void clearChartFrame();
+    void createNumericalChart(const QVariantList& chartData);
+    void createCategoricalChart(const QVariantList& chartData);
+    QColor selectColor(double value, double min, double max);
 
-    SettingsAction& getSettingsAction() { return _settingsAction; }
-    VerticalToolbarAction _verticalToolbarAction;
-    HorizontalToolbarAction _horizontalToolbarAction;
-
-protected:
-    DropWidget*             _dropWidget;                /** Widget for drag and drop behavior */
-    SettingsAction            _settingsAction;
-    QFrame*                   _legendWidget;
-    QSet<QString>        _selectedClusters;
-    mv::Dataset<mv::DatasetImpl>          _currentDataset;
+    mv::gui::VerticalToolbarAction _verticalToolbarAction;
+    SettingsAction _settingsAction;
+    QFrame* _legendWidget = nullptr;
+    mv::Dataset<mv::DatasetImpl> _currentDataset;
 };
 
 /**
- * ChartLegend view plugin factory class
- *
- * Note: Factory does not need to be altered (merely responsible for generating new plugins when requested)
+ * Factory that creates chart legend view plugin instances and registers their supported data types.
  */
-class ChartLegendViewPluginFactory : public ViewPluginFactory
+class ChartLegendViewPluginFactory : public mv::plugin::ViewPluginFactory
 {
     Q_INTERFACES(mv::plugin::ViewPluginFactory mv::plugin::PluginFactory)
     Q_OBJECT
-    Q_PLUGIN_METADATA(IID   "studio.manivault.ChartLegendViewPlugin"
-                      FILE  "ChartLegendViewPlugin.json")
+    Q_PLUGIN_METADATA(IID "studio.manivault.ChartLegendViewPlugin"
+                      FILE "ChartLegendViewPlugin.json")
 
 public:
-
-    /** Default constructor */
     ChartLegendViewPluginFactory();
 
-    /** Creates an instance of the chartLegend view plugin */
-    ViewPlugin* produce() override;
+    /** Create an instance of the chart legend view plugin. */
+    mv::plugin::ViewPlugin* produce() override;
 
-    /** Returns the data types that are supported by the chartLegend view plugin */
+    /** Return the data types supported by the chart legend view. */
     mv::DataTypes supportedDataTypes() const override;
 
     /**
@@ -109,5 +78,5 @@ public:
      * @param datasets Vector of input datasets
      * @return Vector of plugin trigger actions
      */
-    PluginTriggerActions getPluginTriggerActions(const mv::Datasets& datasets) const override;
+    mv::gui::PluginTriggerActions getPluginTriggerActions(const mv::Datasets& datasets) const override;
 };
