@@ -141,26 +141,18 @@ void ChartLegendViewPlugin::init()
     layout->setContentsMargins(0, 0, 0, 0);
 
    _verticalToolbarAction.addAction(&_settingsAction.getColorSettingsHolder(), 3, GroupAction::Vertical);
-   // addDockingAction(&_verticalToolbarAction, nullptr, gui::DockAreaFlag::Right, true, gui::AutoHideLocation::Right, QSize(500, 500));
     // Add horizontal toolbar action to layout
 
 
-    //    // A drop widget can contain zero or more drop regions
 
 
 
 
 
-    //            dropRegions << new DropWidget::DropRegion(this, "Warning", "Data already loaded", "exclamation-circle", false);
-    //                dropRegions << new DropWidget::DropRegion(this, "Clusters", QString("Visualize %1 as chart legend").arg(datasetGuiName), "map-marker-alt", true, [this, candidateDataset]() {
-    //                dropRegions << new DropWidget::DropRegion(this, "Points", QString("Visualize %1 as parallel coordinates").arg(datasetGuiName), "map-marker-alt", true, [this, candidateDataset]() {
-    //                dropRegions << new DropWidget::DropRegion(this, "Incompatible data", "This type of data is not supported", "exclamation-circle", false);
-    //        dropRegions << new DropWidget::DropRegion(this, "Incompatible data", "This type of data is not supported", "exclamation-circle", false);
 
    layout->addWidget(_legendWidget, 9.5);
 
     // Update data when data set changed
-    //connect(&_settingsAction.getPositionSettingsHolder().getPositionDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, &ChartLegendViewPlugin::convertPointDataAndUpdateChart);
 
    connect(&_currentDataset, &Dataset<DatasetImpl>::dataChanged, this, &ChartLegendViewPlugin::updateChart);
    connect(&_currentDataset, &Dataset<DatasetImpl>::dataSelectionChanged, this, &ChartLegendViewPlugin::updateChart);
@@ -170,7 +162,6 @@ void ChartLegendViewPlugin::init()
            updateChart();
        });
 
-    //connect(&_settingsAction.getColorSettingsHolder().getColorDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, &ChartLegendViewPlugin::updateChart);
 
 
 
