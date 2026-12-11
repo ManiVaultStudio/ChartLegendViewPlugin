@@ -25,7 +25,7 @@
 #include <QMap>
 #include <QPair>
 #include <QCursor>
-#include <algorithm> 
+#include <algorithm>
 #include<QScrollBar>
 Q_PLUGIN_METADATA(IID "studio.manivault.ChartLegendViewPlugin")
 
@@ -136,71 +136,28 @@ void ChartLegendViewPlugin::init()
 
     _legendWidget = new QFrame(&getWidget());
     _legendWidget->setStyleSheet("background-color: white;"); // Set white background
-    //_legendWidget->installEventFilter(this);
     // Create layout
     auto layout = new QVBoxLayout();
     layout->setContentsMargins(0, 0, 0, 0);
 
    _verticalToolbarAction.addAction(&_settingsAction.getColorSettingsHolder(), 3, GroupAction::Vertical);
-    //addDockingAction(&_horizontalToolbarAction);
    // addDockingAction(&_verticalToolbarAction, nullptr, gui::DockAreaFlag::Right, true, gui::AutoHideLocation::Right, QSize(500, 500));
     // Add horizontal toolbar action to layout
-   //layout->addWidget(_horizontalToolbarAction.createWidget(&getWidget()), 0.5);
-       //_dropWidget = new DropWidget(&getWidget());
-    //_dropWidget->setDropIndicatorWidget(new DropWidget::DropIndicatorWidget(&getWidget(), "No data loaded", "Drag the LegendData in this view"));
-    //_dropWidget->setAcceptDrops(true);
 
 
-    //_dropWidget->initialize([this](const QMimeData* mimeData) -> DropWidget::DropRegions {
     //    // A drop widget can contain zero or more drop regions
-    //    DropWidget::DropRegions dropRegions;
 
-    //    const auto datasetsMimeData = dynamic_cast<const DatasetsMimeData*>(mimeData);
 
-    //    if (datasetsMimeData == nullptr)
-    //        return dropRegions;
 
-    //    if (datasetsMimeData->getDatasets().count() > 1)
-    //        return dropRegions;
 
-    //    const auto dataset = datasetsMimeData->getDatasets().first();
-    //    const auto datasetGuiName = dataset->text();
-    //    const auto datasetId = dataset->getId();
-    //    const auto dataType = dataset->getDataType();
-    //    const auto dataTypes = DataTypes({ PointType, ClusterType });
 
-    //    if (dataTypes.contains(dataType)) {
-    //        if (datasetId == _settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset()->getId()) {
     //            dropRegions << new DropWidget::DropRegion(this, "Warning", "Data already loaded", "exclamation-circle", false);
-    //        }
-    //        else {
-    //            if (dataType == ClusterType) {
-    //                auto candidateDataset = mv::data().getDataset<Clusters>(datasetId);
     //                dropRegions << new DropWidget::DropRegion(this, "Clusters", QString("Visualize %1 as chart legend").arg(datasetGuiName), "map-marker-alt", true, [this, candidateDataset]() {
-    //                    loadData({ candidateDataset });
-    //                    _dropWidget->setShowDropIndicator(false);
-    //                    });
-    //            }
-    //            else if (dataType == PointType) {
-    //                auto candidateDataset = mv::data().getDataset<Points>(datasetId);
     //                dropRegions << new DropWidget::DropRegion(this, "Points", QString("Visualize %1 as parallel coordinates").arg(datasetGuiName), "map-marker-alt", true, [this, candidateDataset]() {
-    //                    loadData({ candidateDataset });
-    //                    _dropWidget->setShowDropIndicator(false);
-    //                    });
-    //            }
-    //            else {
     //                dropRegions << new DropWidget::DropRegion(this, "Incompatible data", "This type of data is not supported", "exclamation-circle", false);
-    //            }
-    //        }
-    //    }
-    //    else {
     //        dropRegions << new DropWidget::DropRegion(this, "Incompatible data", "This type of data is not supported", "exclamation-circle", false);
-    //    }
-    //    return dropRegions;
-    //    });
 
    layout->addWidget(_legendWidget, 9.5);
-   //layout->addWidget(_dropWidget, 0.5);
 
     // Update data when data set changed
     //connect(&_settingsAction.getPositionSettingsHolder().getPositionDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, &ChartLegendViewPlugin::convertPointDataAndUpdateChart);
@@ -214,7 +171,6 @@ void ChartLegendViewPlugin::init()
        });
 
     //connect(&_settingsAction.getColorSettingsHolder().getColorDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, &ChartLegendViewPlugin::updateChart);
-    //connect(&_currentDataset, &Dataset<DatasetImpl>::dataChanged, this, &ChartLegendViewPlugin::updateChart);
 
 
 
@@ -224,45 +180,8 @@ void ChartLegendViewPlugin::init()
 
         };
     connect(&mv::projects(), &AbstractProjectManager::projectOpened, this, projectOpenDone);
-    /*
-    const auto clusterDatasetSelection = [this]() -> void
-        {
-            if (_settingsAction.getColorSettingsHolder().getClusterDatasetAction().getCurrentDataset().isValid())
-            {
-                auto data = mv::data().getDataset<Clusters>(_settingsAction.getColorSettingsHolder().getClusterDatasetAction().getCurrentDataset()->getId());
-                auto clusters = data->getClusters();
-                _currentClusterDataSet = data;
-                auto clusterNames = _currentClusterDataSet->getClusterNames();
-                QStringList stringList = convertToQStringList(clusterNames);
 
 
-                auto getparentDataset = _currentClusterDataSet->getParent();
-                if (getparentDataset.isValid())
-                {
-                    _clusterParentPointDataSet = mv::data().getDataset<Points>(getparentDataset->getId());
-                }
-
-                _settingsAction.getColorSettingsHolder().getSelectionStringList().setOptions(stringList);
-                _settingsAction.getColorSettingsHolder().getSelectionStringList().setSelectedOptions({ "" });
-                if (_currentClusterDataSet.isValid())
-                {
-                    events().notifyDatasetDataChanged(_currentClusterDataSet);
-                }
-            }
-            else
-            {
-                _currentClusterDataSet = nullptr;
-                _clusterParentPointDataSet = nullptr;
-            }
-        };
-    //connect(&_settingsAction.getColorSettingsHolder().getClusterDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, clusterDatasetSelection);
-    */
-    /*const auto colorDatasetSelection = [this]() -> void
-        {
-            
-            _currentDataset = _settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset();
-    };
-    connect(&_settingsAction.getColorSettingsHolder().getColorDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, colorDatasetSelection);*/
 
     const auto selectionStringListSelection = [this]() -> void
         {
@@ -302,7 +221,7 @@ void ChartLegendViewPlugin::init()
             auto delimiter = _settingsAction.getColorSettingsHolder().getDelimiterString().getString();
             // Split clusterNames by delimiter
             QStringList list = clusterNames.split(delimiter);
-            
+
             if (!list.isEmpty())
             {
                 // Convert list to QSet to perform intersection
@@ -317,10 +236,9 @@ void ChartLegendViewPlugin::init()
                         common.append(option);
                     }
                 }
-                
+
                 if (!common.isEmpty())
                 {
-                    //qDebug() << "common: " << common;
                     _settingsAction.getColorSettingsHolder().getSelectionStringList().setSelectedOptions(common);
                 }
                 else
@@ -373,7 +291,6 @@ void ChartLegendViewPlugin::init()
 
     const auto dimensionSelectionSelection = [this]() -> void
         {
-            //_settingsAction.getColorSettingsHolder().getDimSelectionString().setString("");
             if (_settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset().isValid())
             {
                 updateChart();
@@ -381,40 +298,10 @@ void ChartLegendViewPlugin::init()
 
         };
     connect(&_settingsAction.getColorSettingsHolder().getDimensionSelectionAction(), &DimensionPickerAction::currentDimensionIndexChanged, this, dimensionSelectionSelection);
-   /*
-    const auto pointDatasetSelection = [this]() -> void
-        {
-            if (_settingsAction.getColorSettingsHolder().getPointDatasetAction().getCurrentDataset().isValid())
-            {
 
-                auto data = mv::data().getDataset<Points>(_settingsAction.getColorSettingsHolder().getPointDatasetAction().getCurrentDataset()->getId());
-                auto dimensionNames = data->getDimensionNames();
-                QStringList stringList = convertToQStringList(dimensionNames);
-                _currentPointDataSet = data;
-                //qDebug() << "pointDatasetSelection: " << stringList.size();
-                _settingsAction.getColorSettingsHolder().getDimensionSelectionAction().setOptions(stringList);
-                _settingsAction.getColorSettingsHolder().getDimSelectionString().setString("");
-                _settingsAction.getColorSettingsHolder().getDimSelectionString().setString(dimensionNames[0]);
-
-            }
-            else
-            {
-                _currentPointDataSet = nullptr;
-            }
-
-        };
-    connect(&_settingsAction.getColorSettingsHolder().getPointDatasetAction(), &DatasetPickerAction::currentIndexChanged, this, pointDatasetSelection);
-    */
-    //if (_currentClusterDataSet.isValid())
-    //{
     //    events().notifyDatasetDataChanged(_currentClusterDataSet);
-    //}
-    //else
-    //{
 
-    //    clearChartFrame();
     //    //_dropWidget->setShowDropIndicator(true);
-    //}
 
 }
 
@@ -446,30 +333,9 @@ void ChartLegendViewPlugin::initLoader()
 {
 
 
-    //if (_currentClusterDataSet.isValid() || _currentPointDataSet.isValid())
-    //{
-    //    if (_settingsAction.getSelectionSettingsHolder().getPointTypeSelected().isChecked() && !_settingsAction.getSelectionSettingsHolder().getClusterTypeSelected().isChecked())
-    //    {
-    //        if (_currentPointDataSet.isValid())
-    //        {
 
-    //            convertPointDataAndUpdateChart();
-    //        }
-    //    }
-    //    else if (_settingsAction.getSelectionSettingsHolder().getClusterTypeSelected().isChecked() && !_settingsAction.getSelectionSettingsHolder().getPointTypeSelected().isChecked())
-    //    {
-    //        if (_currentClusterDataSet.isValid())
-    //        {
 
-    //            convertClusterDataAndUpdateChart();
-    //        }
-    //    }
-    //}
-    //else
-    //{
 
-    //    qDebug() << "LegendPlugin::initLoader: No data set to load";
-    //}
 }
 
 void ChartLegendViewPlugin::clearChartFrame() {
@@ -505,7 +371,6 @@ void ChartLegendViewPlugin::createNumericalChart(QVariantList chartDataNumerical
     scrollArea->setFrameStyle(QFrame::NoFrame);  // Remove the border
     // Hide scrollbars but keep scroll functionality
     scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    //scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     // Create a container widget for the numerical chart
     QWidget* containerWidget = new QWidget();
     containerWidget->setStyleSheet("border: none;");  // Ensure no border
@@ -590,7 +455,6 @@ void ChartLegendViewPlugin::createCategoricalChart(QVariantList chartDataCategor
     scrollArea->setContentsMargins(0, 0, 0, 0);
     // Hide scrollbars but keep scroll functionality
     scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    //scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     // Create a container widget for the legend rows
     QWidget* containerWidget = new QWidget();
@@ -603,8 +467,6 @@ void ChartLegendViewPlugin::createCategoricalChart(QVariantList chartDataCategor
     int itemHeight = 30;
     QStringList selectionStrings = _settingsAction.getColorSettingsHolder().getSelectionStringList().getSelectedOptions();
     QColor colorSelection = _settingsAction.getColorSettingsHolder().getSelectionColorAction().getColor();
-    //qDebug() << "Selection Strings:" << selectionStrings;
-    //qDebug() << "Selection Color:" << colorSelection;
 
     _selectedClusters.clear();
     for (const QString& name : selectionStrings) {
@@ -680,12 +542,9 @@ void ChartLegendViewPlugin::convertPointDataAndUpdateChart()
     {
 
         clearChartFrame();
-        //_dropWidget->setShowDropIndicator(true);
         return;
     }
 
-    //qDebug() << "LegendPlugin::convertDataAndUpdateChart: Prepare payload";
-    //_dropWidget->setShowDropIndicator(false);
     try {
         // Corrected visString to be a QVariantList
         std::vector<float> resultContainer(currentPointDataset->getNumPoints());
@@ -723,11 +582,7 @@ void ChartLegendViewPlugin::convertPointDataAndUpdateChart()
             }
         };
 
-        //qDebug() << "LegendPlugin::convertDataAndUpdateChart: Send data from Qt cpp to D3 js";
         createNumericalChart(visString);
-        //auto currentColorMap = _settingsAction.getColorSettingsHolder().getColorMapAction().getColorMap();
-        //_settingsAction.getColorSettingsHolder().getColorMapAction().setColorMap("");
-        //_settingsAction.getColorSettingsHolder().getColorMapAction().setColorMap(currentColorMap);
     }
     catch (const std::exception& e) {
         qCritical() << "Exception caught in convertPointDataAndUpdateChart:" << e.what();
@@ -750,24 +605,21 @@ void ChartLegendViewPlugin::updateChart()
     {
         if (type == PointType)
         {
-            
+
             {
 
                 auto data = mv::data().getDataset<Points>(_settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset()->getId());
                 _settingsAction.getColorSettingsHolder().getDimensionSelectionAction().setPointsDataset(data);
-                //_settingsAction.getColorSettingsHolder().getDimensionSelectionAction().setCurrentDimensionIndex(0);
-                //_settingsAction.getColorSettingsHolder().getDimSelectionString().setString("");
-                //_settingsAction.getColorSettingsHolder().getDimSelectionString().setString(dimensionNames[0]);
 
             }
-            
-            
+
+
             convertPointDataAndUpdateChart();
-     
+
         }
         else if (type == ClusterType)
         {
-            
+
 
             auto data = mv::data().getDataset<Clusters>(_settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset()->getId());
             auto clusters = data->getClusters();
@@ -777,7 +629,7 @@ void ChartLegendViewPlugin::updateChart()
             _settingsAction.getColorSettingsHolder().getSelectionStringList().setOptions(stringList);
             _settingsAction.getColorSettingsHolder().getSelectionStringList().setSelectedOptions(options);
             convertClusterDataAndUpdateChart();
-        }  
+        }
         else
         {
             clearChartFrame();
@@ -797,12 +649,9 @@ void ChartLegendViewPlugin::convertClusterDataAndUpdateChart()
     {
 
         clearChartFrame();
-        //_dropWidget->setShowDropIndicator(true);
         return;
     }
 
-    //qDebug() << "LegendPlugin::convertDataAndUpdateChart: Prepare payload";
-    //_dropWidget->setShowDropIndicator(false);
     try {
         // Corrected visString to be a QVariantList
         const auto& clustersValues = currentClusterDataset->getClusters();
@@ -833,7 +682,6 @@ void ChartLegendViewPlugin::convertClusterDataAndUpdateChart()
             }
         };
 
-        //qDebug() << "LegendPlugin::convertDataAndUpdateChart: Send data from Qt cpp to D3 js";
         createCategoricalChart(visString);
     }
     catch (const std::exception& e) {
@@ -850,7 +698,7 @@ void ChartLegendViewPlugin::publishClusterSelection(const std::vector<unsigned i
     auto parentColorDataset = mv::data().getDataset<Clusters>(_settingsAction.getColorSettingsHolder().getColorDatasetAction().getCurrentDataset().getDatasetId());
 
     parentColorDataset->setSelectionNames({});
-    
+
     events().notifyDatasetDataSelectionChanged(parentColorDataset);
 }
 
