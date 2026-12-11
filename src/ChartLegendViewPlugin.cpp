@@ -290,7 +290,6 @@ void ChartLegendViewPlugin::init()
         };
     connect(&_settingsAction.getColorSettingsHolder().getDimensionSelectionAction(), &DimensionPickerAction::currentDimensionIndexChanged, this, dimensionSelectionSelection);
 
-    //    events().notifyDatasetDataChanged(_currentClusterDataSet);
 
     //    //_dropWidget->setShowDropIndicator(true);
 
