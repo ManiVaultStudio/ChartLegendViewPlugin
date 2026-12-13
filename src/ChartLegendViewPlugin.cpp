@@ -1,5 +1,5 @@
 #include "ChartLegendViewPlugin.h"
-#include "StreamedPointData.h"
+#include <ManiVaultStudio/StreamedPointData.h>
 
 #include <event/Event.h>
 #include <util/Serialization.h>
@@ -543,7 +543,7 @@ void ChartLegendViewPlugin::convertPointDataAndUpdateChart()
         int dimensionIndex = getIndexOfQString(dimensionNames, dimensionName);
 
         if (dimensionIndex != -1) {
-            plugin_point_streaming::copyColumn(currentPointDataset, resultContainer, dimensionIndex);
+            mv::streamed_point_data::copyColumn(currentPointDataset, resultContainer, dimensionIndex);
         }
         else {
             qDebug() << "Dimension name not found in dimension names.";
