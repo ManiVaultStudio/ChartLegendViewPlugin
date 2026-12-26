@@ -319,15 +319,6 @@ void ChartLegendViewPlugin::loadData(const mv::Datasets& datasets)
     }
 }
 
-void ChartLegendViewPlugin::initLoader()
-{
-
-
-
-
-
-}
-
 void ChartLegendViewPlugin::clearChartFrame() {
     if (_legendWidget) {
         QLayout* layout = _legendWidget->layout();
@@ -559,6 +550,7 @@ void ChartLegendViewPlugin::convertPointDataAndUpdateChart()
 
         // Convert std::vector<float> to QVariantList
         QVariantList values;
+        values.reserve(resultContainer.size());
         for (const auto& value : resultContainer) {
             values.append(value);
         }

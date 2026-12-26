@@ -41,7 +41,6 @@ public:
 
     /** Store a private reference to the data set that should be displayed */
     void loadData(const mv::Datasets& datasets) override;
-    void initLoader();
     void clearChartFrame();
     void createNumericalChart(QVariantList chartData);
     void createCategoricalChart(QVariantList chartData);
